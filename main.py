@@ -41,6 +41,7 @@ t_hat = np.linspace(0, duration, 1024, endpoint=False)
 ffreq = np.fft.rfftfreq(signal.size, d=1/sampling_rate)
 DFT_MAT = np.exp((2.0j*np.pi*t_hat[:,None]*ffreq[None,:]))
 
+# np.real((DFT_MAT @ fourier) / signal.size)?
 ax[2].plot(t_hat, DFT_MAT @ fourier, label=f'{frequency} Hz Sine Wave')
 ax[2].set_title('Generated Sine Wave')
 ax[2].set_xlabel('Time (seconds)')

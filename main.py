@@ -20,12 +20,33 @@ freq = np.fft.rfftfreq(signal.size, d=(1/sampling_rate))
 print(np.abs(fourier))
 print(freq)
 
-# 4. Plot the sine wave
-plt.figure(figsize=(8, 4))
-plt.plot(t, signal, label=f'{frequency} Hz Sine Wave')
-plt.title('Generated Sine Wave')
-plt.xlabel('Time (seconds)')
-plt.ylabel('Amplitude')
-plt.grid(True)
-plt.legend()
+fig, ax = plt.subplots(3, 1)
+ax[0].plot(t, signal, label=f'{frequency} Hz Sine Wave')
+ax[0].set_title('Generated Sine Wave')
+ax[0].set_xlabel('Time (seconds)')
+ax[0].set_ylabel('Amplitude')
+ax[0].grid(True)
+ax[0].legend()
+
+ax[1].plot(freq, np.abs(fourier) * (2.0 / signal.size), label=f'{frequency} Hz Sine Wave')
+ax[1].set_title('Generated Sine Wave')
+ax[1].set_xlabel('Time (seconds)')
+ax[1].set_ylabel('Amplitude')
+ax[1].grid(True)
+ax[1].legend()
+
+# since 1024 is larger than int(sampling_rate * duration), upsampling is effective
+t_hat = np.linspace(0, duration, 1024, endpoint=False)
+
+ffreq = np.fft.rfftfreq(signal.size, d=1/sampling_rate)
+DFT_MAT = np.exp((2.0j*np.pi*t_hat[:,None]*ffreq[None,:]))
+
+ax[2].plot(t_hat, DFT_MAT @ fourier, label=f'{frequency} Hz Sine Wave')
+ax[2].set_title('Generated Sine Wave')
+ax[2].set_xlabel('Time (seconds)')
+ax[2].set_ylabel('Amplitude')
+ax[2].grid(True)
+ax[2].legend()
 plt.show()
+
+
